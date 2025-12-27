@@ -1,0 +1,43 @@
+# ===== Go build artifacts =====
+/bin/
+/build/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# ===== Go test files =====
+*.test
+*.out
+coverage.out
+
+# ===== Go workspace =====
+go.work
+go.work.sum
+
+# ===== Vendor (jika tidak mau commit vendor) =====
+/vendor/
+
+# ===== Env files =====
+.env
+.env.*
+!.env.example
+
+# ===== IDE & Editor =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*.tmp
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs =====
+*.log
+
+# ===== Docker =====
+.docker/

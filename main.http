@@ -1,0 +1,49 @@
+POST http://0.0.0.0:8080/posts
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjY5MjQ1NDIsInVzZXJfaWQiOjV9.O5LBEUcln0RKIAqfoyvoUGeGWN2nDmKAMxb95hXeO4s
+
+{
+    "title": "My First Post 3",
+    "content": "This is the content of my first post."
+}
+
+###
+GET http://0.0.0.0:8080/posts
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjY5MjQ1NDIsInVzZXJfaWQiOjV9.O5LBEUcln0RKIAqfoyvoUGeGWN2nDmKAMxb95hXeO4s
+
+
+###
+GET http://0.0.0.0:8080/posts/2
+Accept: application/json
+
+### 
+PUT http://0.0.0.0:8080/posts/2
+Content-Type: application/json
+
+{
+    "title": "My Second Post",
+    "content": "This is the content of my first post."
+}
+
+###
+DELETE http://0.0.0.0:8080/posts/3
+
+###
+POST http://0.0.0.0:8080/register
+Content-Type: application/json
+
+{
+    "name": "halo",
+    "email": "halo3@yopmail.com",
+    "password": "halo"
+}
+
+###
+POST http://0.0.0.0:8080/login
+Content-Type: application/json
+
+{
+    "email": "halo3@yopmail.com",
+    "password": "halo"
+}
