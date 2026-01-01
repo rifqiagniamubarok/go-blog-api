@@ -3,7 +3,7 @@ Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjY5MjQ1NDIsInVzZXJfaWQiOjV9.O5LBEUcln0RKIAqfoyvoUGeGWN2nDmKAMxb95hXeO4s
 
 {
-    "title": "My First Post 3",
+    "title": "test3",
     "content": "This is the content of my first post."
 }
 
@@ -14,7 +14,12 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjY5MjQ1N
 
 
 ###
-GET http://0.0.0.0:8080/posts/2
+GET http://0.0.0.0:8080/posts/14
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjY5MjQ1NDIsInVzZXJfaWQiOjV9.O5LBEUcln0RKIAqfoyvoUGeGWN2nDmKAMxb95hXeO4s
+
+###
+GET http://0.0.0.0:8080/post/test
 Accept: application/json
 
 ### 
@@ -27,7 +32,9 @@ Content-Type: application/json
 }
 
 ###
-DELETE http://0.0.0.0:8080/posts/3
+DELETE http://0.0.0.0:8080/posts/14
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjY5MjQ1NDIsInVzZXJfaWQiOjV9.O5LBEUcln0RKIAqfoyvoUGeGWN2nDmKAMxb95hXeO4s
 
 ###
 POST http://0.0.0.0:8080/register

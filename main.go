@@ -20,6 +20,7 @@ func main() {
 	config.ConnectDatabase()
 	routes.PostRoutes(r)
 	routes.AuthRoutes(r)
+	routes.PublicPostRoutes(r)
 
 	port := os.Getenv("APP_PORT")
 	if port == "" {

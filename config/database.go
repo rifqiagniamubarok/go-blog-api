@@ -28,10 +28,15 @@ func ConnectDatabase() {
 		log.Fatal("Failed to connect database")
 	}
 
-	database.AutoMigrate(
+	errMigrate := database.AutoMigrate(
 		&models.Post{},
 		&models.User{},
+		&models.Impression{},
 	)
+
+	if errMigrate != nil {
+		log.Fatal("Failed to migrate database")
+	}
 
 	DB = database
 }
