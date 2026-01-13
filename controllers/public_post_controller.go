@@ -19,10 +19,10 @@ func GetPostBySlug(c *gin.Context) {
 		return
 	}
 
-	var Impression models.Impression
-	Impression.PostId = posts.ID
+	var impression models.Impression
+	impression.PostId = posts.ID
 
-	if err := config.DB.Create(&Impression).Error; err != nil {
+	if err := config.DB.Create(&impression).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{
 			"error": "Failed to record impression",
 		})
@@ -33,4 +33,18 @@ func GetPostBySlug(c *gin.Context) {
 		"data": posts,
 	})
 
+}
+
+func GetAllPosts(c *gin.Context) {
+	var posts []models.Post
+
+	config.DB.
+		Select("posts.*, COUNT(impressions.id) as impression_count").
+		Joins("LEFT JOIN impressions ON impressions.post_id = posts.id AND impressions.deleted_at IS NULL").
+		Group("posts.id").
+		Find(&posts)
+
+	c.JSON(http.StatusOK, gin.H{
+		"data": posts,
+	})
 }

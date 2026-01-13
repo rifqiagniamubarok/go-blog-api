@@ -2,7 +2,6 @@ package config
 
 import (
 	"fmt"
-	"go-blog/models"
 	"log"
 	"os"
 
@@ -13,29 +12,46 @@ import (
 var DB *gorm.DB
 
 func ConnectDatabase() {
+	dbName := os.Getenv("DB_NAME")
+	dbUser := os.Getenv("DB_USER")
+	dbPassword := os.Getenv("DB_PASSWORD")
+	dbHost := os.Getenv("DB_HOST")
+	dbPort := os.Getenv("DB_PORT")
 
+	// Connect without database name to create database if not exists
+	dsnWithoutDB := fmt.Sprintf(
+		"%s:%s@tcp(%s:%s)/?charset=utf8mb4&parseTime=True&loc=Local",
+		dbUser,
+		dbPassword,
+		dbHost,
+		dbPort,
+	)
+
+	tempDB, err := gorm.Open(mysql.Open(dsnWithoutDB), &gorm.Config{})
+	if err != nil {
+		log.Fatal("Failed to connect to MySQL server: ", err)
+	}
+
+	// Create database if not exists
+	createDBSQL := fmt.Sprintf("CREATE DATABASE IF NOT EXISTS `%s` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci", dbName)
+	if err := tempDB.Exec(createDBSQL).Error; err != nil {
+		log.Fatal("Failed to create database: ", err)
+	}
+	log.Printf("Database '%s' is ready", dbName)
+
+	// Connect to the specific database
 	dsn := fmt.Sprintf(
 		"%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local",
-		os.Getenv("DB_USER"),
-		os.Getenv("DB_PASSWORD"),
-		os.Getenv("DB_HOST"),
-		os.Getenv("DB_PORT"),
-		os.Getenv("DB_NAME"),
+		dbUser,
+		dbPassword,
+		dbHost,
+		dbPort,
+		dbName,
 	)
 
 	database, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
 	if err != nil {
-		log.Fatal("Failed to connect database")
-	}
-
-	errMigrate := database.AutoMigrate(
-		&models.Post{},
-		&models.User{},
-		&models.Impression{},
-	)
-
-	if errMigrate != nil {
-		log.Fatal("Failed to migrate database")
+		log.Fatal("Failed to connect database: ", err)
 	}
 
 	DB = database

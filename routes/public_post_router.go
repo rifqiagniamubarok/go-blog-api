@@ -7,5 +7,6 @@ import (
 )
 
 func PublicPostRoutes(r *gin.Engine) {
+	r.GET("/post", controllers.GetAllPosts)
 	r.GET("/post/:slug", controllers.GetPostBySlug)
 }

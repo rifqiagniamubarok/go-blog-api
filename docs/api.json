@@ -71,6 +71,11 @@
           "user": {
             "$ref": "#/components/schemas/User"
           },
+          "impression_count": {
+            "type": "integer",
+            "example": 5,
+            "description": "Total number of impressions/views for this post"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -565,6 +570,33 @@
         }
       }
     },
+    "/post": {
+      "get": {
+        "tags": ["Public"],
+        "summary": "Get all posts",
+        "description": "Get all blog posts with impression counts (public endpoint)",
+        "responses": {
+          "200": {
+            "description": "Posts retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Post"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/post/{slug}": {
       "get": {
         "tags": ["Public"],
@@ -577,7 +609,8 @@
             "required": true,
             "description": "Post slug",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "example": "my-first-blog-post"
             }
           }
         ],

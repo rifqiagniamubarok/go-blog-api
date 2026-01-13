@@ -10,4 +10,6 @@ type Post struct {
 
 	UserID uint `json:"user_id" gorm:"not null;constraint:OnDelete:CASCADE;"`
 	User   User `json:"user"`
+
+	ImpressionCount int `json:"impression_count" gorm:"-"`
 }
